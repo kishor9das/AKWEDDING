@@ -11,14 +11,15 @@
   --gold-muted: rgba(200, 147, 40, 0.28);
   --holud: #D99B26;
   --leaf: #3E5C45;
-  --ink-strong: #2B1B16;
-  --ink: #4A3932;
-  --ink-muted: rgba(74, 57, 50, 0.62);
+  --ink-strong: #23140F;
+  --ink: #3B2B23;
+  --ink-muted: rgba(59, 43, 35, 0.72);
   --line: rgba(112, 74, 42, 0.16);
   --line-strong: rgba(112, 74, 42, 0.3);
   --shadow-soft: 0 18px 48px rgba(56, 17, 13, 0.08);
   --shadow-card: 0 10px 30px rgba(56, 17, 13, 0.06);
-  --font-bn-display: 'Tiro Bangla', 'Noto Serif Bengali', Georgia, serif;
+  --font-bn-calligraphy: 'Galada', 'Noto Serif Bengali', 'Tiro Bangla', cursive;
+  --font-bn-display: 'Noto Serif Bengali', 'Tiro Bangla', Georgia, serif;
   --font-bn: 'Hind Siliguri', 'Noto Serif Bengali', sans-serif;
   --font-bn-serif: 'Noto Serif Bengali', 'Tiro Bangla', Georgia, serif;
   --font-en: 'Cormorant Garamond', Georgia, serif;
@@ -36,11 +37,13 @@ html {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-bn);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 16.5px;
+  line-height: 1.72;
+  letter-spacing: 0.005em;
   scroll-behavior: smooth;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -158,13 +161,13 @@ img {
    REALISTIC CARVED TWO-PANEL HERITAGE WOODEN DOORS (আসল রাজকীয় কাঠের দরজা)
    ========================================================================= */
 body.door-entering #pageStage {
-  animation: courtyardStepIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: courtyardStepIn 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
 }
 
 @keyframes courtyardStepIn {
-  0% { transform: scale(0.955); filter: brightness(0.92); }
-  65% { transform: scale(1.008); filter: brightness(1.02); }
-  100% { transform: scale(1); filter: brightness(1); }
+  0% { transform: scale3d(0.96, 0.96, 1); }
+  100% { transform: scale3d(1, 1, 1); }
 }
 
 #welcomeCurtain {
@@ -178,11 +181,12 @@ body.door-entering #pageStage {
   justify-content: center;
   padding: 68px 20px 44px;
   overflow: hidden;
-  perspective: 2200px;
-  -webkit-perspective: 2200px;
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
   perspective-origin: 50% 48%;
   pointer-events: auto;
-  transition: opacity 0.7s ease 1.75s;
+  contain: layout style;
+  transition: opacity 0.55s ease 1.45s;
 }
 
 #welcomeCurtain.opened {
@@ -190,42 +194,44 @@ body.door-entering #pageStage {
   pointer-events: none;
 }
 
-/* Warm golden courtyard light flooding behind doors */
+/* Warm golden courtyard light flooding behind doors (GPU-only transform/opacity) */
 .door-backlight {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(ellipse at 50% 45%, rgba(255, 224, 145, 0.92) 0%, rgba(235, 168, 62, 0.48) 38%, rgba(80, 24, 16, 0) 76%);
+  background: radial-gradient(ellipse at 50% 45%, rgba(255, 224, 145, 0.86) 0%, rgba(235, 168, 62, 0.4) 40%, rgba(80, 24, 16, 0) 76%);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.6s ease 0.14s;
+  will-change: opacity, transform;
+  transform: translateZ(0) scale3d(0.94, 0.94, 1);
+  transition: opacity 0.5s ease 0.08s, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
 }
 
 #welcomeCurtain.opened .door-backlight {
   opacity: 1;
-  transition: opacity 0.45s ease 0.14s, transform 1.8s ease;
-  transform: scale(1.12);
+  transform: translateZ(0) scale3d(1.1, 1.1, 1);
 }
 
-/* Bright vertical light shaft along the center crack as doors unlatch */
+/* Bright vertical light shaft along center crack — zero blur filter for smooth mobile 60fps */
 .door-seam-glow {
   position: fixed;
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 6px;
-  transform: translateX(-50%) scaleX(0.3);
-  background: linear-gradient(90deg, rgba(255, 232, 163, 0) 0%, rgba(255, 244, 200, 1) 50%, rgba(255, 232, 163, 0) 100%);
+  width: 24px;
+  margin-left: -12px;
+  background: linear-gradient(90deg, rgba(255, 232, 163, 0) 0%, rgba(255, 244, 200, 0.95) 50%, rgba(255, 232, 163, 0) 100%);
   z-index: 2;
   opacity: 0;
   pointer-events: none;
-  filter: blur(2px);
+  will-change: opacity, transform;
+  transform: translate3d(0, 0, 0) scaleX(0.35);
 }
 
 #welcomeCurtain.opened .door-seam-glow {
   opacity: 1;
-  transform: translateX(-50%) scaleX(48);
-  transition: opacity 0.35s ease 0.12s, transform 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+  transform: translate3d(0, 0, 0) scaleX(14);
+  transition: opacity 0.3s ease 0.06s, transform 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
 }
 
 /* Outer carved wooden architrave frame (চৌকাঠ) */
@@ -284,10 +290,10 @@ body.door-entering #pageStage {
   height: 92px;
   z-index: 8;
   pointer-events: none;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
   transform-origin: top center;
-  animation: toranSway 5.5s ease-in-out infinite;
-  transition: transform 1.25s cubic-bezier(0.25, 0.9, 0.25, 1) 0.45s, opacity 0.9s ease 1.05s;
+  will-change: transform, opacity;
+  animation: toranSway 6s ease-in-out infinite;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, opacity 0.7s ease 0.7s;
 }
 
 .door-toran svg {
@@ -297,17 +303,17 @@ body.door-entering #pageStage {
 }
 
 @keyframes toranSway {
-  0%, 100% { transform: translateY(0) skewX(0deg); }
-  50% { transform: translateY(2px) skewX(0.4deg); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 2px, 0); }
 }
 
 #welcomeCurtain.opened .door-toran {
   animation: none;
-  transform: translateY(-120%);
+  transform: translate3d(0, -115%, 0);
   opacity: 0;
 }
 
-/* Individual carved heavy wooden door leaf */
+/* Individual carved heavy wooden door leaf (pure GPU transform for silky 60fps on mobile) */
 .door-panel {
   position: fixed;
   top: 18px;
@@ -322,7 +328,9 @@ body.door-entering #pageStage {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   will-change: transform;
-  transition: transform 2.15s cubic-bezier(0.24, 0.88, 0.22, 1) 0.16s, box-shadow 1.8s ease 0.16s;
+  contain: layout style paint;
+  transform: translate3d(0, 0, 0);
+  transition: transform 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
 }
 
 .door-left {
@@ -576,17 +584,16 @@ body.door-entering #pageStage {
   max-height: 100%;
   padding: 18px 22px 16px;
   border-radius: 22px;
-  background: radial-gradient(ellipse at 50% 42%, rgba(62, 18, 12, 0.88) 0%, rgba(34, 9, 6, 0.72) 100%);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(232, 194, 110, 0.36);
+  background: radial-gradient(ellipse at 50% 42%, rgba(62, 18, 12, 0.94) 0%, rgba(34, 9, 6, 0.88) 100%);
+  border: 1px solid rgba(232, 194, 110, 0.42);
   box-shadow: 0 22px 58px rgba(0, 0, 0, 0.52);
-  transition: opacity 0.48s ease, transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+  transition: opacity 0.38s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #welcomeCurtain.opened .curtain-inner {
   opacity: 0;
-  transform: scale(1.08) translateY(-12px);
+  transform: scale3d(1.06, 1.06, 1) translate3d(0, -10px, 0);
 }
 
 @media (max-width: 640px) {
@@ -662,11 +669,13 @@ body.door-entering #pageStage {
 }
 
 .curtain-names {
-  font-family: var(--font-bn-display);
-  font-size: clamp(32px, 5.2vw, 50px);
-  line-height: 1.16;
+  font-family: var(--font-bn-calligraphy);
+  font-size: clamp(38px, 6.2vw, 58px);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
   color: #FFF6E4;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
 }
 
 .curtain-names .amp {
@@ -674,7 +683,7 @@ body.door-entering #pageStage {
   font-family: var(--font-en);
   font-style: italic;
   color: var(--gold-light);
-  font-size: 0.78em;
+  font-size: 0.72em;
   margin: 0 8px;
 }
 
@@ -1108,9 +1117,11 @@ body.door-entering #pageStage {
 }
 
 .hero-title {
-  font-family: var(--font-bn-display);
-  font-size: clamp(32px, 4.6vw, 52px);
-  line-height: 1.22;
+  font-family: var(--font-bn-calligraphy);
+  font-size: clamp(38px, 5.4vw, 60px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
   color: var(--maroon-deep);
 }
 
@@ -1118,7 +1129,7 @@ body.door-entering #pageStage {
   font-family: var(--font-en);
   font-style: italic;
   color: var(--gold);
-  margin: 0 6px;
+  margin: 0 8px;
 }
 
 .hero-nick-line {
@@ -3095,6 +3106,72 @@ body.door-entering #pageStage {
   .harinam-mini {
     right: 72px;
   }
+}
+
+/* =========================================================================
+   WHATSAPP RSVP AUTO-CHECK & STYLISH TYPOGRAPHY REFINEMENTS
+   ========================================================================= */
+.section-title,
+.person-name,
+.deity-name {
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.wa-auto-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(37, 211, 102, 0.08);
+  border: 1px solid rgba(25, 135, 84, 0.28);
+  color: #1A4D31;
+  font-size: 13.5px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.wa-auto-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #1B8755;
+  flex-shrink: 0;
+}
+
+.btn-wa-rsvp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25D366 0%, #168F47 100%);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(22, 143, 71, 0.26);
+  transition: transform 0.2s ease;
+}
+
+.btn-wa-rsvp:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  /* Extra smoothness on mobile: skip expensive backdrop blur layers */
+  .top-nav,
+  .mobile-bottom-nav,
+  .harinam-mini {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .top-nav { background: rgba(250, 246, 238, 0.98); }
+  .mobile-bottom-nav { background: rgba(255, 253, 249, 0.99); }
+  .harinam-mini { background: rgba(255, 250, 240, 0.99); }
+  .door-carved-lotus { filter: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
